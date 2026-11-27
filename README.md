@@ -2,7 +2,16 @@
 
 BlockAtlas is a client-side circular minimap for Minecraft Java Edition 26.3. Press **M** to expand the map and see more terrain. Press **M** again to return to the minimap.
 
-The map displays XYZ coordinates, a north marker, and a red arrow showing the direction you are looking. Both views show nearby players and mobs from five blocks below you to fifteen blocks above. The expanded map also shows player usernames and mob names.
+The map displays XYZ coordinates, a north marker, and an arrow showing the direction you are looking. Both views show nearby players and mobs from five blocks below you to fifteen blocks above. The expanded map also shows player usernames and mob names.
+
+## What's new in BlockAtlas 2.0
+
+### 1. BlockAtlas settings menu
+
+- Open **Options → BlockAtlas** to access the new settings menu, which uses Minecraft's native buttons and layout.
+- Use **Map: ON/OFF** to show or hide both the minimap and the expanded map.
+- Click the indicator color to cycle through **Red**, **Purple**, **Black**, **White**, and **Yellow**. The button displays the color name in the selected color.
+- One selection sets the color of the north marker, XYZ coordinates, and direction arrow on both maps. Your settings are saved between sessions.
 
 ## Installation
 

@@ -55,6 +55,7 @@ public final class SurfaceMap {
     }
 
     public static void toggleExpanded(ClientLevel level) {
+        if (!MapSettings.isEnabled()) return;
         long now = System.nanoTime();
         boolean sameWorld = expandedWorld.get() == level;
         startProgress = sameWorld ? progress(now) : 0;
@@ -88,6 +89,7 @@ public final class SurfaceMap {
     }
 
     public static void draw(GuiGraphicsExtractor gui, DeltaTracker delta) {
+        if (!MapSettings.isEnabled()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         double t = expandedWorld.get() == mc.level ? progress(System.nanoTime()) : 0;
@@ -134,9 +136,9 @@ public final class SurfaceMap {
                 px - 4, pz - 4, 8, mc.player.isModelPartShown(PlayerModelPart.HAT), false, 0xffffffff);
         drawDirectionArrow(gui, px, pz, mc.player.getViewYRot(partial));
         if (showNames) drawLabel(gui, mc, mc.player.getGameProfile().name(), px, pz - 16);
-        gui.text(mc.font, NORTH, px - mc.font.width(NORTH) / 2, top - 10, 0xffff2424);
+        gui.text(mc.font, NORTH, px - mc.font.width(NORTH) / 2, top - 10, MapColors.color().argb);
         String coordinates = "X: " + x + " / Y: " + mc.player.getBlockY() + " / Z: " + z;
-        gui.text(mc.font, coordinates, left, top + diameter + 2, 0xffff2424);
+        gui.text(mc.font, coordinates, left, top + diameter + 2, MapColors.color().argb);
     }
 
     private static void drawEntities(GuiGraphicsExtractor gui, Minecraft mc, Vec3 center,
@@ -194,12 +196,12 @@ public final class SurfaceMap {
         pose.translate(x, y);
         // At zero yaw the player faces south, down on the north-up map.
         pose.rotate((float)Math.toRadians(yaw));
-        int red = 0xffff2424;
-        gui.fill(-1, 7, 1, 11, red);
-        gui.fill(-4, 11, 4, 12, red);
-        gui.fill(-3, 12, 3, 13, red);
-        gui.fill(-2, 13, 2, 14, red);
-        gui.fill(-1, 14, 1, 15, red);
+        int color = MapColors.color().argb;
+        gui.fill(-1, 7, 1, 11, color);
+        gui.fill(-4, 11, 4, 12, color);
+        gui.fill(-3, 12, 3, 13, color);
+        gui.fill(-2, 13, 2, 14, color);
+        gui.fill(-1, 14, 1, 15, color);
         pose.popMatrix();
     }
 
