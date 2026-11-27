@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "br.lucas.minimapa.mixin",
+  "package": "io.github.buldr1.blockatlas.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "HudMixin",

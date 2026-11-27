@@ -1,6 +1,6 @@
-package br.lucas.minimapa.mixin;
+package io.github.buldr1.blockatlas.mixin;
 
-import br.lucas.minimapa.SurfaceMap;
+import io.github.buldr1.blockatlas.SurfaceMap;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;

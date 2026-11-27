@@ -1,6 +1,6 @@
-package br.lucas.minimapa.mixin;
+package io.github.buldr1.blockatlas.mixin;
 
-import br.lucas.minimapa.SurfaceMap;
+import io.github.buldr1.blockatlas.SurfaceMap;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;

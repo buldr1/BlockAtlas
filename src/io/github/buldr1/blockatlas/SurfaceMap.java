@@ -1,4 +1,4 @@
-package br.lucas.minimapa;
+package io.github.buldr1.blockatlas;
 
 import java.lang.ref.WeakReference;
 import java.util.Locale;
