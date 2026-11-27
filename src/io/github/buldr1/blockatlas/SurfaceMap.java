@@ -23,7 +23,7 @@ import net.minecraft.world.level.material.MapColor;
 
 public final class SurfaceMap {
     private static final Component NORTH = Component.literal("N").withStyle(ChatFormatting.BOLD);
-    private static final int MINI_DIAMETER = 99;
+    private static final int MINI_DIAMETER = 114;
     private static final double RANGE_SCALE = Math.sqrt(1.05);
     private static final int EMPTY = 0xff252a30;
     private static final SurfaceMap MINI = new SurfaceMap(41, 2, "terrain");

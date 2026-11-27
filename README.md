@@ -4,6 +4,10 @@ BlockAtlas is a client-side circular minimap for Minecraft Java Edition 26.3. Pr
 
 The map displays XYZ coordinates, a north marker, and an arrow showing the direction you are looking. Both views show nearby players and mobs from five blocks below you to fifteen blocks above. The expanded map also shows player usernames and mob names.
 
+## What's new in BlockAtlas 2.1.1
+
+- Increased the minimap diameter from 99 to 114 pixels. The expanded map retains its original size.
+
 ## What's new in BlockAtlas 2.1.0
 
 ### 1. Time indicator (clock)
