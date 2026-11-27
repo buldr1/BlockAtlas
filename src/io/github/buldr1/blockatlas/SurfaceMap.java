@@ -138,7 +138,53 @@ public final class SurfaceMap {
         if (showNames) drawLabel(gui, mc, mc.player.getGameProfile().name(), px, pz - 16);
         gui.text(mc.font, NORTH, px - mc.font.width(NORTH) / 2, top - 10, MapColors.color().argb);
         String coordinates = "X: " + x + " / Y: " + mc.player.getBlockY() + " / Z: " + z;
-        gui.text(mc.font, coordinates, left, top + diameter + 2, MapColors.color().argb);
+        long ticks = mc.level.getOverworldClockTime();
+        int minute = MapClock.minuteOfDay(ticks);
+        String clock = MapClock.formatMinute(minute);
+        String prefix = coordinates + "  |  ";
+        int iconSize = 9;
+        int gap = 5;
+        int prefixWidth = mc.font.width(prefix);
+        int clockWidth = mc.font.width(clock);
+        int width = prefixWidth + iconSize + gap + clockWidth;
+        int captionX = Math.clamp(left, 0, Math.max(0, gui.guiWidth() - width));
+        int y = top + diameter + 2;
+        int color = MapColors.color().argb;
+        gui.text(mc.font, prefix, captionX, y, color);
+        int iconX = captionX + prefixWidth;
+        drawClockFace(gui, iconX + iconSize / 2, y + 4, ticks, color);
+        int clockX = iconX + iconSize + gap;
+        gui.text(mc.font, clock, clockX, y, color);
+    }
+
+    private static void drawClockFace(GuiGraphicsExtractor gui, int cx, int cy, long ticks, int color) {
+        int face = color == 0xff000000 ? 0xffdddddd : 0xff181818;
+        for (int dy = -4; dy <= 4; dy++) {
+            int halfWidth = switch (Math.abs(dy)) {
+                case 4 -> 1;
+                case 3 -> 2;
+                case 2 -> 3;
+                default -> 4;
+            };
+            gui.fill(cx - halfWidth, cy + dy, cx + halfWidth + 1, cy + dy + 1, color);
+            if (Math.abs(dy) < 4) {
+                gui.fill(cx - halfWidth + 1, cy + dy, cx + halfWidth, cy + dy + 1, face);
+            }
+        }
+        int dialTicks = (Math.floorMod(ticks, 12000) + 6000) % 12000;
+        drawHand(gui, cx, cy, dialTicks / 12000.0, 2, color);
+        drawHand(gui, cx, cy, (dialTicks % 1000) / 1000.0, 3, color);
+    }
+
+    private static void drawHand(GuiGraphicsExtractor gui, int cx, int cy, double turns, int length, int color) {
+        double angle = turns * 2 * Math.PI;
+        double dx = Math.sin(angle);
+        double dy = -Math.cos(angle);
+        for (int step = 0; step <= length; step++) {
+            int x = cx + (int)Math.round(step * dx);
+            int y = cy + (int)Math.round(step * dy);
+            gui.fill(x, y, x + 1, y + 1, color);
+        }
     }
 
     private static void drawEntities(GuiGraphicsExtractor gui, Minecraft mc, Vec3 center,
