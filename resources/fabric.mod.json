@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "minimapa",
+  "version": "0.1.3",
+  "name": "BlockAtlas",
+  "environment": "client",
+  "mixins": [
+    "minimapa.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "java": ">=25"
+  }
+}
+

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "br.lucas.minimapa.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "HudMixin",
+    "KeyboardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
