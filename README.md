@@ -7,11 +7,15 @@ The map displays XYZ coordinates, a north marker, and an arrow showing the direc
 ## Installation
 
 1. Install **Minecraft Java Edition 26.3** with **Fabric Loader 0.20.1 or later** and **Java 25 or later**.
-2. Download [BlockAtlas-26.3.jar](https://github.com/buldr1/BlockAtlas/raw/refs/tags/v2.2.0/downloads/BlockAtlas-26.3.jar) for BlockAtlas 2.2.0.
+2. Download [BlockAtlas-26.3.jar](https://github.com/buldr1/BlockAtlas/raw/refs/tags/v2.2.1/downloads/BlockAtlas-26.3.jar) for BlockAtlas 2.2.1.
 3. Put the JAR in the `mods` folder for your Fabric profile. On Windows, the default is `%APPDATA%\.minecraft\mods`. If your launcher uses a custom game directory, use the `mods` folder in that directory.
 4. If you're upgrading, remove the previous BlockAtlas JAR or the older `minimapa-26.3.jar` before starting the Fabric 26.3 profile.
 
 Press **M** in game to switch between the minimap and expanded map.
+
+## What's new in BlockAtlas 2.2.1
+
+- Saved location markers now stay visible at the edge of the expanded map when they are outside its visible area.
 
 ## What's new in BlockAtlas 2.2.0
 

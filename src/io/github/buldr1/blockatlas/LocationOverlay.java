@@ -90,7 +90,7 @@ public final class LocationOverlay {
     }
 
     static void drawMapPins(GuiGraphicsExtractor gui, Minecraft client, Vec3 player, int centerX, int centerY,
-                            double pixelsPerBlock, double radius, boolean showEdgePins) {
+                            double pixelsPerBlock, double radius) {
         var locations = Locations.current(client);
         if (locations == null) return;
         double limit = radius - PIN_RADIUS;
@@ -100,7 +100,6 @@ public final class LocationOverlay {
             double dz = (marker.z() + 0.5 - player.z) * pixelsPerBlock;
             double distanceSquared = dx * dx + dz * dz;
             if (distanceSquared > limit * limit) {
-                if (!showEdgePins) continue;
                 double scale = limit / Math.sqrt(distanceSquared);
                 dx *= scale;
                 dz *= scale;

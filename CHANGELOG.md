@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.2.1](https://github.com/buldr1/BlockAtlas/releases/tag/v2.2.1)
+
+- Fixed saved location markers disappearing from the expanded map when they move out of view. They now stay on the edge in the direction of the saved location.
+
 ## [2.2.0](https://github.com/buldr1/BlockAtlas/releases/tag/v2.2.0)
 
 - Added location markers with custom names and colors. Use **Set Location** to create one at your position, and **Locations** to rename, recolor, or delete it.

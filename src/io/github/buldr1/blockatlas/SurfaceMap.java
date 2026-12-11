@@ -133,7 +133,7 @@ public final class SurfaceMap {
         drawEntities(gui, mc, position, partial, px, pz, diameter / blockSpan,
                 diameter * side / (2.0 * grid), showNames);
         LocationOverlay.drawMapPins(gui, mc, position, px, pz, diameter / blockSpan,
-                diameter * side / (2.0 * grid), this == MINI);
+                diameter * side / (2.0 * grid));
         PlayerFaceExtractor.extractRenderState(gui, mc.player.getSkin().body().texturePath(),
                 px - 4, pz - 4, 8, mc.player.isModelPartShown(PlayerModelPart.HAT), false, 0xffffffff);
         drawDirectionArrow(gui, px, pz, mc.player.getViewYRot(partial));
