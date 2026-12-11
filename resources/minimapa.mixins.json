@@ -5,7 +5,8 @@
   "client": [
     "HudMixin",
     "KeyboardMixin",
-    "OptionsScreenMixin"
+    "OptionsScreenMixin",
+    "LevelExtractorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

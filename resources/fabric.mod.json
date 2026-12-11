@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "minimapa",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "name": "BlockAtlas",
   "environment": "client",
   "mixins": [

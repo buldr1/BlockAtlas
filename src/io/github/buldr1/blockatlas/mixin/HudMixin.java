@@ -1,6 +1,7 @@
 package io.github.buldr1.blockatlas.mixin;
 
 import io.github.buldr1.blockatlas.SurfaceMap;
+import io.github.buldr1.blockatlas.LocationOverlay;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -16,7 +17,9 @@ abstract class HudMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void minimapa$draw(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo info) {
-        if (!isHidden()) SurfaceMap.draw(graphics, delta);
+        if (isHidden()) return;
+        LocationOverlay.drawLabels(graphics, delta);
+        SurfaceMap.draw(graphics, delta);
     }
 }
 
