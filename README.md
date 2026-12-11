@@ -15,7 +15,7 @@ Press **M** in game to switch between the minimap and expanded map.
 
 ## What's new in BlockAtlas 2.2.1
 
--Fixed: Saved location markers now stay visible at the edge of the expanded map when they are outside its visible area.
+Fixed: Saved location markers now stay visible at the edge of the expanded map when they are outside its visible area.
 
 ## What's new in BlockAtlas 2.2.0
 
