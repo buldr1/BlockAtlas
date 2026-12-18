@@ -5,12 +5,10 @@ import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -36,7 +34,7 @@ public final class SurfaceMap {
     private final int side, step, grid, tex;
     private final int[] rim, terrain;
     private final Identifier textureId;
-    private DynamicTexture texture;
+    private MapGraphics texture;
     private int[] colors, scratch;
     private WeakReference<ClientLevel> lastLevel = new WeakReference<>(null);
     private int originX, originZ, refreshRow;
@@ -52,6 +50,18 @@ public final class SurfaceMap {
         this.textureId = Identifier.fromNamespaceAndPath("minimapa", path);
         this.colors = new int[tex * tex];
         this.scratch = new int[tex * tex];
+    }
+
+    public static void releaseTextures() {
+        MINI.releaseTexture();
+        LARGE.releaseTexture();
+    }
+
+    private void releaseTexture() {
+        if (texture == null) return;
+        texture.close();
+        texture = null;
+        lastLevel.clear();
     }
 
     public static void toggleExpanded(ClientLevel level) {
@@ -123,7 +133,7 @@ public final class SurfaceMap {
             int x1 = diameter - x0;
             int y0 = edge(row + 1, diameter);
             int y1 = edge(row + 2, diameter);
-            gui.blit(textureId, left + x0, top + y0, left + x1, top + y1,
+            texture.blit(gui, left + x0, top + y0, left + x1, top + y1,
                     uv(uCenter, x0, pixelsPerCell, diameter), uv(uCenter, x1, pixelsPerCell, diameter),
                     uv(vCenter, y0, pixelsPerCell, diameter), uv(vCenter, y1, pixelsPerCell, diameter));
         }
@@ -219,8 +229,7 @@ public final class SurfaceMap {
                 float modelScale = Math.max(0.01f, mob.getScale());
                 float eyeOffset = (mob.getEyeHeight() - mob.getBbHeight() / 2) / modelScale;
                 int zoom = Math.max(1, Math.round(size * modelScale / Math.max(0.2f, mob.getBbWidth())));
-                InventoryScreen.extractEntityInInventoryFollowsMouse(gui, left, top, left + size,
-                        top + size, zoom, eyeOffset, x, y, mob);
+                MapGraphics.drawMob(gui, mob, left, top, size, zoom, eyeOffset);
                 if (showNames) {
                     String type = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath();
                     drawLabel(gui, mc, type.replace('_', ' ').toUpperCase(Locale.ROOT), x, top);
@@ -260,8 +269,7 @@ public final class SurfaceMap {
     private void updateTexture(Minecraft mc, double x, double z) {
         boolean newLevel = lastLevel.get() != mc.level;
         if (texture == null) {
-            texture = new DynamicTexture("Minimapa", tex, tex, false);
-            mc.getTextureManager().register(textureId, texture);
+            texture = new MapGraphics(textureId, tex);
         }
         int cx = (int)Math.floor(x / step);
         int cz = (int)Math.floor(z / step);

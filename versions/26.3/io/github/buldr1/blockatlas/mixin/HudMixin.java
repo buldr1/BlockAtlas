@@ -15,6 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class HudMixin {
     @Shadow public abstract boolean isHidden();
 
+    @Inject(method = "onDisconnected", at = @At("HEAD"))
+    private void blockatlas$releaseMaps(CallbackInfo info) {
+        SurfaceMap.releaseTextures();
+    }
+
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void minimapa$draw(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo info) {
         if (isHidden()) return;

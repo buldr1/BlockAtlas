@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.2](https://github.com/buldr1/BlockAtlas/releases/tag/v2.2.2)
+
+- Added support for Minecraft Java Edition 26.4.1, including changes to the HUD, terrain textures, and mob portraits.
+- Provided separate JARs for Minecraft 26.4.1 and 26.3. Install only the one that matches your Fabric profile.
+
 ## [2.2.1](https://github.com/buldr1/BlockAtlas/releases/tag/v2.2.1)
 
 - Fixed saved location markers disappearing from the expanded map when they move out of view. They now stay on the edge in the direction of the saved location.

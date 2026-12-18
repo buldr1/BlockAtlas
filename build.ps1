@@ -1,14 +1,18 @@
-param([string]$MinecraftDir = "$env:APPDATA\.minecraft")
+param(
+    [string]$MinecraftDir = "$env:APPDATA\.minecraft",
+    [ValidateSet('26.3', '26.4.1')]
+    [string]$MinecraftVersion = '26.3'
+)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$profile = 'fabric-loader-0.20.1-26.3'
+$profile = "fabric-loader-0.20.1-$MinecraftVersion"
 $javaBin = Join-Path $MinecraftDir 'runtime\java-runtime-epsilon\windows-x64\java-runtime-epsilon\bin'
 if ($env:JAVA_HOME -and !(Test-Path "$javaBin\javac.exe")) { $javaBin = "$env:JAVA_HOME\bin" }
 $game = "$MinecraftDir\versions\$profile\$profile.jar"
-if (!(Test-Path $game)) { $game = "$MinecraftDir\versions\26.3\26.3.jar" }
-if (!(Test-Path $game)) { throw 'Instale e execute o perfil Fabric 0.20.1 para Minecraft 26.3.' }
+if (!(Test-Path $game)) { $game = "$MinecraftDir\versions\$MinecraftVersion\$MinecraftVersion.jar" }
+if (!(Test-Path $game)) { throw "Instale e execute o perfil Fabric 0.20.1 para Minecraft $MinecraftVersion." }
 $classPath = @($game)
-foreach ($id in @('26.3', $profile)) {
+foreach ($id in @($MinecraftVersion, $profile)) {
     $metadata = Get-Content "$MinecraftDir\versions\$id\$id.json" -Raw | ConvertFrom-Json
     foreach ($lib in $metadata.libraries) {
         $path = $lib.downloads.artifact.path
@@ -20,11 +24,18 @@ foreach ($id in @('26.3', $profile)) {
         if (Test-Path $full) { $classPath += $full }
     }
 }
-New-Item -ItemType Directory -Force build/classes | Out-Null
-$argsText = @('-proc:none','--release','25','-encoding','UTF-8','-classpath',('"' + (($classPath -join ';').Replace('\','/')) + '"'),'-d','build/classes')
-Get-ChildItem src -Recurse -Filter '*.java' | ForEach-Object { $argsText += '"' + $_.FullName.Replace('\','/') + '"' }
-[IO.File]::WriteAllLines("$PWD/build/javac.args", [string[]]$argsText, [Text.UTF8Encoding]::new($false))
-& "$javaBin\javac.exe" '@build/javac.args'
+$buildDir = "build/$MinecraftVersion"
+$classes = "$buildDir/classes"
+New-Item -ItemType Directory -Force $classes | Out-Null
+$argsText = @('-proc:none','--release','25','-encoding','UTF-8','-classpath',('"' + (($classPath -join ';').Replace('\','/')) + '"'),'-d',$classes)
+Get-ChildItem src,"versions/$MinecraftVersion" -Recurse -Filter '*.java' | ForEach-Object { $argsText += '"' + $_.FullName.Replace('\','/') + '"' }
+$utf8 = [Text.UTF8Encoding]::new($false)
+[IO.File]::WriteAllLines("$PWD/$buildDir/javac.args", [string[]]$argsText, $utf8)
+& "$javaBin\javac.exe" "@$buildDir/javac.args"
 if ($LASTEXITCODE) { throw 'Falha ao compilar' }
-& "$javaBin\jar.exe" --create --file build/BlockAtlas-26.3.jar -C build/classes . -C resources .
+Copy-Item resources/* -Destination $classes -Recurse -Force
+$manifest = Get-Content resources/fabric.mod.json -Raw | ConvertFrom-Json
+$manifest.depends.minecraft = $MinecraftVersion
+[IO.File]::WriteAllText("$PWD/$classes/fabric.mod.json", ($manifest | ConvertTo-Json -Depth 10), $utf8)
+& "$javaBin\jar.exe" --create --file "build/BlockAtlas-$MinecraftVersion.jar" -C $classes .
 if ($LASTEXITCODE) { throw 'Falha ao gerar JAR' }
